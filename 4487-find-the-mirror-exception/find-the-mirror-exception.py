@@ -1,9 +1,9 @@
 class Solution:
     def findMirrorException(self, nums: list[int]) -> int:
-        ans=-1
-        for num in nums:
-            k=int("".join(reversed(str(num))))
-            if k not in nums:
-                ans=num
-                break
-        return ans
+        si = set(nums)
+        for a in si:
+            rev = int(str(a)[::-1])
+            if rev not in si:
+                return a
+        return -1
+        
